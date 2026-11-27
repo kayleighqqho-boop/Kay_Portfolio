@@ -1,0 +1,1 @@
+I liked the colour blue and I wanted to see if I can use the array function with fonts. I tried to lerp() the blue of the fonts, so there's a gradient. This was my favourite so far. 
