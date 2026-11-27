@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>can_context – p5 test run</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0b0d; overflow: hidden; }
+    canvas { display: block; }
+
+    /* Model 2 runs in this frame; it never needs to be seen */
+    #model2 { display: none; }
+
+    /* Arduino / Model 2 panel (top right) */
+    #panel {
+      position: fixed; top: 16px; right: 16px; width: 300px;
+      padding: 12px 14px; border-radius: 6px;
+      background: rgba(0, 0, 0, 0.72); color: #ddd;
+      font: 12px/1.6 monospace;
+    }
+    #panel button {
+      font: inherit; color: #111; background: #e8e8e8; border: 0; border-radius: 4px;
+      padding: 5px 10px; cursor: pointer; margin-bottom: 8px;
+    }
+    #panel .dim { color: #888; }
+    #panel b { color: #fff; font-weight: normal; }
+  </style>
+</head>
+<body>
+  <!-- Arduino link + Model 2 read-out (filled in by sketch.js) -->
+  <div id="panel">
+    <button id="connect-arduino">Connect Arduino</button>
+    <div><span class="dim">arduino:</span> <b id="serial-state">not connected</b></div>
+    <div><span class="dim">last letter sent:</span> <b id="serial-last">—</b></div>
+    <div><span class="dim">model 2 (form):</span> <b id="model2-state">loading…</b></div>
+  </div>
+
+  <!-- p5.js (loaded from CDN – download it next to this file if you need to run offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+
+  <!-- Model 1 (context) – Edge Impulse export, unzipped from model_1.zip -->
+  <script src="model/edge-impulse-standalone.js"></script>
+  <script src="model/run-impulse.js"></script>
+
+  <!-- Model 2 (form) – loaded in its own hidden frame, see model2/frame.html -->
+  <iframe id="model2" src="model2/frame.html"></iframe>
+
+  <!-- Your sketch -->
+  <script src="sketch.js"></script>
+</body>
+</html>
